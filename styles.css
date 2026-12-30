@@ -2223,3 +2223,13 @@ a {
 @media (max-width: 600px) {
   .amenities-grid { grid-template-columns: 1fr; }
 }
+
+/* Optimal Editorial Framing for Real JR Residency Photography */
+.room-card-img,
+.teaser-img-wrap img,
+.rm-main-img,
+.dining-img-wrap img,
+.exp-img-frame img {
+  object-position: center 45%;
+  filter: contrast(1.03) saturate(1.04);
+}
