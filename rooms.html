@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suites &amp; Rooms — JR Residency</title>
+  <meta name="description" content="Explore Deluxe Room (₹5,500/night) and Super Deluxe Room with complimentary breakfast (₹6,500/night) at JR Residency. Book directly on WhatsApp." />
+  <link rel="icon" href="assets/logo-jr.png" />
+  <link rel="apple-touch-icon" href="assets/logo-jr.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="goldParticles" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-link" aria-label="JR Residency Home">
+        <img src="assets/logo-jr.png" alt="JR Residency Logo" class="nav-logo" />
+        <div class="brand-text">
+          <span class="brand-name">JR RESIDENCY</span>
+          <span class="brand-sub">STAY WITH LUXURY</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="rooms.html" class="nav-link active">Suites &amp; Rooms</a>
+        <a href="index.html#experience" class="nav-link">Experience</a>
+        <a href="index.html#dining" class="nav-link">Lounge</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-gold btn-sm shimmer-btn" data-open-booking="general">
+          <span>Reserve Now</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="rooms.html" class="mobile-link">Suites &amp; Rooms</a>
+      <a href="index.html#experience" class="mobile-link">Experience</a>
+      <a href="index.html#dining" class="mobile-link">Lounge &amp; Dining</a>
+      <button type="button" class="btn btn-gold w-full mt-4" data-open-booking="general">
+        Book via WhatsApp
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dedicated Rooms Page Hero Header -->
+    <section class="page-hero">
+      <div class="page-hero-bg" style="background-image: url('assets/super-deluxe-1.jpg');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-inner">
+        <span class="eyebrow">ACCOMMODATIONS</span>
+        <h1 class="page-hero-title">Suites &amp; <span class="gold-italic">Rooms</span></h1>
+        <p class="page-hero-subtitle">
+          Discover our two signature stay categories—Deluxe Room &amp; Super Deluxe Room with complimentary breakfast. Tap any room for complete details and instant WhatsApp booking.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full Rooms Listing & Interactive Filters -->
+    <section id="suites" class="section rooms-section">
+      <div class="container">
+        <div class="filter-bar reveal visible" role="tablist" aria-label="Filter rooms by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Rooms</button>
+          <button type="button" class="filter-btn" data-filter="deluxe" role="tab" aria-selected="false">Deluxe Room</button>
+          <button type="button" class="filter-btn" data-filter="super-deluxe" role="tab" aria-selected="false">Super Deluxe Room</button>
+        </div>
+
+        <div id="roomsGrid" class="rooms-grid"></div>
+      </div>
+    </section>
+
+    <!-- Quick Room Comparison Table -->
+    <section class="section compare-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">AT A GLANCE</span>
+          <h2 class="section-title sm">Compare Our <span class="gold-italic">Rooms</span></h2>
+        </div>
+        <div class="compare-table-wrap glass-card reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Deluxe Room</th>
+                <th class="highlight-col">Super Deluxe Room</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nightly Rate</td>
+                <td><strong>₹5,500</strong> / night</td>
+                <td class="highlight-col"><strong>₹6,500</strong> / night</td>
+              </tr>
+              <tr>
+                <td>Breakfast</td>
+                <td>Available on request</td>
+                <td class="highlight-col"><span class="perk-pill">✦ Complimentary Included</span></td>
+              </tr>
+              <tr>
+                <td>Room Size</td>
+                <td>360 sq.ft</td>
+                <td class="highlight-col">460 sq.ft</td>
+              </tr>
+              <tr>
+                <td>Max Occupancy</td>
+                <td>Up to 2 Guests</td>
+                <td class="highlight-col">Up to 3 Guests</td>
+              </tr>
+              <tr>
+                <td>Bedding</td>
+                <td>Plush Double Bed</td>
+                <td class="highlight-col">King Size Bed &amp; Gold-Trimmed Headboard</td>
+              </tr>
+              <tr>
+                <td>TV &amp; Cooling</td>
+                <td>Large Smart TV &amp; Split AC</td>
+                <td class="highlight-col">Backlit Black-Marble Smart TV Wall &amp; Split AC</td>
+              </tr>
+              <tr>
+                <td>Refreshments</td>
+                <td>Mini Fridge &amp; Kettle Tray</td>
+                <td class="highlight-col">Mini Fridge &amp; Kettle Tray</td>
+              </tr>
+              <tr>
+                <td>Booking</td>
+                <td><button type="button" class="btn btn-outline btn-sm" data-open-booking="deluxe-room">Book Deluxe</button></td>
+                <td class="highlight-col"><button type="button" class="btn btn-gold btn-sm shimmer-btn" data-open-booking="super-deluxe-room">Book Super Deluxe</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-link">
+            <img src="assets/logo-jr.png" alt="JR Residency Logo" class="nav-logo" />
+            <div class="brand-text">
+              <span class="brand-name">JR RESIDENCY</span>
+              <span class="brand-sub">STAY WITH LUXURY</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A modern boutique luxury residence offering serene suites, bespoke hospitality, and effortless direct reservations.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="rooms.html">Suites &amp; Rooms</a>
+          <a href="index.html#experience">The JR Experience</a>
+          <a href="index.html#dining">Lounge &amp; Dining</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Reservations</h4>
+          <p id="footerPhone">+91 99902 53192</p>
+          <p id="footerEmail">reservations@jrresidency.com</p>
+          <p id="footerAddress">JR Residency, Prime Luxury District</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Instant Booking</h4>
+          <p>Tap below to reserve directly via WhatsApp with pre-filled room details.</p>
+          <button type="button" class="btn btn-whatsapp mt-2" data-open-booking="general">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <span>WhatsApp Desk</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> JR Residency. All Rights Reserved.</span>
+        <span>Crafted with Timeless Elegance</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP CONCIERGE BUTTON -->
+  <button type="button" class="fab-whatsapp" id="fabWhatsapp" aria-label="Book on WhatsApp" title="Instant WhatsApp Booking">
+    <span class="fab-ring"></span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+  </button>
+
+  <!-- ROOM DETAILS MODAL -->
+  <div class="modal-backdrop" id="roomModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal-dialog room-modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="roomModal" aria-label="Close Room Details">✕</button>
+      <div class="rm-layout">
+        <div class="rm-gallery">
+          <div class="rm-main-img-wrap">
+            <img id="rmMainImg" src="" alt="Room preview" class="rm-main-img" />
+            <span id="rmBadge" class="rm-badge"></span>
+          </div>
+          <div id="rmThumbs" class="rm-thumbs"></div>
+        </div>
+
+        <div class="rm-details">
+          <span id="rmCategory" class="eyebrow"></span>
+          <h3 id="rmTitle" class="rm-title"></h3>
+          <div class="rm-price-line">
+            <span id="rmPrice" class="rm-price"></span>
+            <span class="rm-per">/ night + taxes</span>
+          </div>
+          <div id="rmBreakfastTag" class="rm-breakfast-tag hidden">✦ Complimentary Breakfast Included</div>
+          <p id="rmDescription" class="rm-desc"></p>
+
+          <div id="rmSpecs" class="rm-specs"></div>
+
+          <h4 class="rm-subhead">Room Amenities</h4>
+          <ul id="rmAmenities" class="rm-amenities"></ul>
+
+          <h4 class="rm-subhead">Good To Know</h4>
+          <ul class="rm-rules">
+            <li>Check-in: 2:00 PM · Check-out: 11:00 AM</li>
+            <li>Complimentary high-speed Wi-Fi &amp; valet parking</li>
+            <li>Instant confirmation directly via our WhatsApp desk</li>
+          </ul>
+
+          <div class="rm-footer">
+            <button type="button" class="btn btn-gold shimmer-btn w-full" id="rmBookBtn">
+              <span>Book This Room via WhatsApp</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING FORM MODAL (REDIRECTS TO WHATSAPP) -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="modal-dialog booking-modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close Booking Form">✕</button>
+
+      <div id="bookingFormView">
+        <div class="bm-header">
+          <span class="eyebrow">INSTANT WHATSAPP RESERVATION</span>
+          <h3 id="bmTitle" class="bm-title">Complete Your Booking Request</h3>
+          <p class="bm-subtitle">Review your room details below. Continuing opens WhatsApp with your automated reservation message pre-filled.</p>
+        </div>
+
+        <div class="bm-room-summary" id="bmRoomSummary">
+          <img id="bmRoomImg" src="" alt="Selected Room" class="bm-room-thumb" />
+          <div class="bm-room-info">
+            <div class="bm-room-label">SELECTED ROOM</div>
+            <div id="bmRoomName" class="bm-room-name"></div>
+            <div id="bmRoomMeta" class="bm-room-meta"></div>
+          </div>
+          <div class="bm-room-rate">
+            <div id="bmRoomPrice" class="bm-rate-val"></div>
+            <div class="bm-rate-sub">per night</div>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="bm-form" novalidate>
+          <div class="form-group full">
+            <label for="bfRoomSelect">Room Category</label>
+            <select id="bfRoomSelect" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bfCheckIn">Check-In Date *</label>
+              <input type="date" id="bfCheckIn" required />
+            </div>
+            <div class="form-group">
+              <label for="bfCheckOut">Check-Out Date *</label>
+              <input type="date" id="bfCheckOut" required />
+            </div>
+          </div>
+
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="bfRooms">Rooms</label>
+              <select id="bfRooms">
+                <option value="1" selected>1 Room</option>
+                <option value="2">2 Rooms</option>
+                <option value="3">3 Rooms</option>
+                <option value="4">4 Rooms</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bfAdults">Adults</label>
+              <select id="bfAdults">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+                <option value="5">5 Adults</option>
+                <option value="6">6 Adults</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bfChildren">Children</label>
+              <select id="bfChildren">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bm-calc-box">
+            <div>
+              <span class="calc-label">Stay Duration</span>
+              <strong id="bmNightsText">1 Night</strong>
+            </div>
+            <div class="calc-divider"></div>
+            <div>
+              <span class="calc-label">Estimated Total</span>
+              <strong id="bmTotalText" class="gold-text">₹0</strong>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bfName">Full Name *</label>
+              <input type="text" id="bfName" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="bfPhone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="bfPhone" placeholder="e.g. +91 98765 43210" required />
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="bfEmail">Email Address (Optional)</label>
+            <input type="email" id="bfEmail" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group full">
+            <label for="bfRequests">Special Requests (Optional)</label>
+            <textarea id="bfRequests" rows="2" placeholder="Early check-in, anniversary setup, airport pickup, extra bed..."></textarea>
+          </div>
+
+          <details class="msg-preview-details">
+            <summary>Preview automated WhatsApp message</summary>
+            <pre id="bmMessagePreview" class="msg-preview-box"></pre>
+          </details>
+
+          <p id="bfError" class="form-error" role="alert"></p>
+
+          <button type="submit" class="btn btn-whatsapp btn-lg shimmer-btn w-full">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <span>Continue to WhatsApp</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="bookingSuccessView" class="bm-success hidden">
+        <div class="success-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Redirecting to WhatsApp</h3>
+        <p>Your reservation details for <strong id="successRoomName"></strong> are ready to send directly to our concierge desk.</p>
+        <div class="success-actions">
+          <a id="manualWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp w-full">
+            Open WhatsApp Now
+          </a>
+          <button type="button" id="copyMsgBtn" class="btn btn-outline w-full">
+            Copy Booking Message
+          </button>
+          <button type="button" id="editBookingBtn" class="btn-link">
+            ← Edit booking details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

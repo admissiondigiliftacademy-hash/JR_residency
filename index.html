@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JR Residency — Stay With Luxury</title>
+  <meta name="description" content="JR Residency offers bespoke luxury rooms and signature suites with effortless instant WhatsApp reservations. Stay With Luxury." />
+  <link rel="icon" href="assets/logo-jr.png" />
+  <link rel="apple-touch-icon" href="assets/logo-jr.png" />
+
+  <!-- Google Fonts: Luxury Display Serif + Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Ambient Gold Particles Canvas -->
+  <canvas id="goldParticles" aria-hidden="true"></canvas>
+
+  <!-- Subtle Cursor Ambient Glow (Desktop) -->
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Luxury Preloader Curtain -->
+  <div id="preloader" role="status" aria-label="Loading JR Residency">
+    <div class="preloader-inner">
+      <div class="preloader-logo-ring">
+        <img src="assets/logo-jr.png" alt="JR Residency Emblem" class="preloader-logo" />
+      </div>
+      <div class="preloader-brand">JR RESIDENCY</div>
+      <div class="preloader-tagline">STAY WITH LUXURY</div>
+      <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-link" aria-label="JR Residency Home">
+        <img src="assets/logo-jr.png" alt="JR Residency Logo" class="nav-logo" />
+        <div class="brand-text">
+          <span class="brand-name">JR RESIDENCY</span>
+          <span class="brand-sub">STAY WITH LUXURY</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="rooms.html" class="nav-link">Suites &amp; Rooms</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#dining" class="nav-link">Lounge</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-gold btn-sm shimmer-btn" data-open-booking="general">
+          <span>Reserve Now</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="rooms.html" class="mobile-link">Suites &amp; Rooms</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#dining" class="mobile-link">Lounge &amp; Dining</a>
+      <button type="button" class="btn btn-gold w-full mt-4" data-open-booking="general">
+        Book via WhatsApp
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <!-- Auto-crossfading Ken Burns Backgrounds -->
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide active" style="background-image: url('assets/hotel-lounge.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('assets/hotel-interior.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('assets/hotel-balcony.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('assets/hotel-chandelier.jpg');"></div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal-on-load">
+          <span class="pulse-dot"></span>
+          <span>BOUTIQUE LUXURY RESIDENCE</span>
+        </div>
+
+        <h1 class="hero-title reveal-on-load">
+          Stay With<br />
+          <span class="gold-text-shimmer">Timeless Luxury</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-on-load">
+          Architectural elegance, bespoke comfort, and seamless hospitality curated for discerning travelers. Reserve your suite directly on WhatsApp in seconds.
+        </p>
+
+        <div class="hero-cta-group reveal-on-load">
+          <a href="rooms.html" class="btn btn-gold shimmer-btn">
+            <span>Explore Suites &amp; Rooms</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button type="button" class="btn btn-outline" data-open-booking="general">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Instant Concierge</span>
+          </button>
+        </div>
+
+        <!-- Slide Controls -->
+        <div class="hero-slide-dots" id="heroDots" aria-label="Hero Gallery Slides"></div>
+      </div>
+
+      <!-- Floating Quick Availability Bar -->
+      <div class="container quick-book-wrap">
+        <form id="quickBookForm" class="quick-book glass-card">
+          <div class="qb-field">
+            <label for="qbCheckIn">CHECK IN</label>
+            <input type="date" id="qbCheckIn" required />
+          </div>
+          <div class="qb-divider"></div>
+          <div class="qb-field">
+            <label for="qbCheckOut">CHECK OUT</label>
+            <input type="date" id="qbCheckOut" required />
+          </div>
+          <div class="qb-divider"></div>
+          <div class="qb-field">
+            <label for="qbGuests">GUESTS</label>
+            <select id="qbGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold shimmer-btn qb-submit">
+            <span>Check Suites</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- AUTO-SCROLLING LUXURY MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>STAY WITH LUXURY</span><i class="diamond">◆</i>
+        <span>SIGNATURE SUITES</span><i class="diamond">◆</i>
+        <span>24/7 CONCIERGE</span><i class="diamond">◆</i>
+        <span>INSTANT WHATSAPP BOOKING</span><i class="diamond">◆</i>
+        <span>PRIVATE BALCONIES</span><i class="diamond">◆</i>
+        <span>CURATED HOSPITALITY</span><i class="diamond">◆</i>
+        <span>STAY WITH LUXURY</span><i class="diamond">◆</i>
+        <span>SIGNATURE SUITES</span><i class="diamond">◆</i>
+        <span>24/7 CONCIERGE</span><i class="diamond">◆</i>
+        <span>INSTANT WHATSAPP BOOKING</span><i class="diamond">◆</i>
+        <span>PRIVATE BALCONIES</span><i class="diamond">◆</i>
+        <span>CURATED HOSPITALITY</span><i class="diamond">◆</i>
+      </div>
+    </div>
+
+    <!-- COMPACT ROOMS TEASER (Full Details on rooms.html) -->
+    <section id="suites" class="section rooms-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">CURATED ACCOMMODATIONS</span>
+          <h2 class="section-title">Two Signature <span class="gold-italic">Categories</span></h2>
+          <p class="section-desc">
+            Choose between our refined Deluxe Room and our upgraded Super Deluxe Room with complimentary breakfast. Explore full galleries &amp; amenities on our dedicated rooms page.
+          </p>
+        </div>
+
+        <div class="teaser-grid reveal">
+          <a href="rooms.html#deluxe-room" class="teaser-card glass-card">
+            <div class="teaser-img-wrap">
+              <img src="assets/deluxe-1.jpg" alt="Deluxe Room at JR Residency" loading="lazy" />
+              <span class="room-price-pill">₹5,500 <span>/ night</span></span>
+            </div>
+            <div class="teaser-body">
+              <span class="room-card-cat">DELUXE CATEGORY</span>
+              <h3>Deluxe Room</h3>
+              <p>Warm cove lighting, plush double bed, Smart TV, mini fridge &amp; armchair lounge.</p>
+              <span class="teaser-cta">View Full Details →</span>
+            </div>
+          </a>
+
+          <a href="rooms.html#super-deluxe-room" class="teaser-card glass-card">
+            <div class="teaser-img-wrap">
+              <img src="assets/super-deluxe-1.jpg" alt="Super Deluxe Room at JR Residency" loading="lazy" />
+              <span class="room-badge">Breakfast Included</span>
+              <span class="room-price-pill">₹6,500 <span>/ night</span></span>
+            </div>
+            <div class="teaser-body">
+              <span class="room-card-cat">SUPER DELUXE CATEGORY</span>
+              <h3>Super Deluxe Room</h3>
+              <p>Quilted gold-trimmed king bed, backlit marble TV wall &amp; <strong>complimentary breakfast</strong>.</p>
+              <span class="teaser-cta">View Full Details →</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="text-center mt-4 reveal">
+          <a href="rooms.html" class="btn btn-gold shimmer-btn">
+            <span>Open Suites &amp; Rooms Page</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LUXURY EXPERIENCE & STATS -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="exp-grid">
+          <div class="exp-visual reveal-left">
+            <div class="exp-img-frame main-frame">
+              <img src="assets/hotel-balcony.jpg" alt="JR Residency Green Balcony &amp; Corridor" loading="lazy" />
+              <div class="frame-border-glow"></div>
+            </div>
+            <div class="exp-float-card glass-card float-slow">
+              <span class="float-num" data-count="4.9" data-decimals="1">0.0</span>
+              <span class="float-label">Guest Rating ★★★★★</span>
+            </div>
+            <div class="exp-seal">
+              <img src="assets/logo-jr.png" alt="JR Residency Seal" />
+            </div>
+          </div>
+
+          <div class="exp-content reveal-right">
+            <span class="eyebrow">THE JR STANDARD</span>
+            <h2 class="section-title">Designed for Effortless <span class="gold-italic">Indulgence</span></h2>
+            <p class="section-desc left">
+              From hand-selected marble finishes and ambient mood lighting to warm, attentive concierge service, every detail at JR Residency is crafted to deliver an international five-star sanctuary.
+            </p>
+
+            <div class="features-list">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L15 8l6 1-4.5 4.2L18 20l-6-3.3L6 20l1.5-6.8L3 9l6-1 3-6z"/></svg>
+                </div>
+                <div>
+                  <h4>International Boutique Aesthetic</h4>
+                  <p>Muted dark tones, brushed champagne gold hardware, and crisp Egyptian cotton linens.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <div>
+                  <h4>Direct WhatsApp Concierge</h4>
+                  <p>No waiting on portals—send your exact room preference &amp; dates directly to our desk.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div>
+                  <h4>24/7 Valet &amp; Private Care</h4>
+                  <p>Round-the-clock room dining, express check-in, and discreet personalized assistance.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+                <span class="stat-label">Concierge Desk</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" data-count="15" data-suffix="+">0</span>
+                <span class="stat-label">Curated Amenities</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" data-count="100" data-suffix="%">0</span>
+                <span class="stat-label">Bespoke Comfort</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOUNGE & DINING SPLIT SHOWCASE -->
+    <section id="dining" class="section dining-section">
+      <div class="container">
+        <div class="dining-card glass-card reveal">
+          <div class="dining-img-wrap">
+            <img src="assets/lounge-ambience.jpg" alt="JR Residency Guest Lounge Ambience" loading="lazy" />
+            <div class="dining-tag">LOUNGE AMBIANCE</div>
+          </div>
+          <div class="dining-body">
+            <span class="eyebrow">CULINARY &amp; LOUNGE</span>
+            <h2 class="section-title sm">Skyline Lounge &amp; <span class="gold-italic">In-Suite Dining</span></h2>
+            <p class="section-desc left">
+              Unwind with candlelit ambience, artisanal espresso, and chef-curated global cuisine delivered right to your private balcony or enjoyed beneath warm architectural lighting.
+            </p>
+            <ul class="dining-highlights">
+              <li><span>✦</span> Private In-Suite Breakfast &amp; Dinner</li>
+              <li><span>✦</span> Late-Evening Lounge &amp; Mocktail Bar</li>
+              <li><span>✦</span> Complimentary Artisanal Coffee Service</li>
+            </ul>
+            <button type="button" class="btn btn-outline mt-4" data-open-booking="general">
+              <span>Request Dining With Stay</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOTEL AMENITIES & FACILITIES -->
+    <section id="amenities" class="section amenities-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">CURATED COMFORTS</span>
+          <h2 class="section-title">Hotel Amenities &amp; <span class="gold-italic">Facilities</span></h2>
+          <p class="section-desc">
+            Every stay at JR Residency includes thoughtful conveniences designed for effortless luxury, comfort, and peace of mind.
+          </p>
+        </div>
+
+        <div class="amenities-grid reveal">
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            <span>Concierge Services</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+            <span>Multi-Cuisine Restaurant</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 18h20"/><path d="M12 6a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8Z"/><path d="M12 4v2"/></svg></span>
+            <span>In-Room Dining</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span>
+            <span>Spacious and Comfortable Rooms</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M3 15h18"/><path d="M6 15v6M10 15v6M14 15v6M18 15v6"/></svg></span>
+            <span>Select Balcony Rooms</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg></span>
+            <span>Daily Housekeeping</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <span>Travel Desk &amp; Tour Assistance</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+            <span>Complimentary High-Speed Wi-Fi</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M10 7h.01"/></svg></span>
+            <span>Laundry Services</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span>
+            <span>Doctor on Call</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+            <span>55-inch LED Smart TVs with a Wide Range of OTT Channels</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span>24-Hour Room Service</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+            <span>24-Hour Hot &amp; Cold Running Water</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h6a4 4 0 0 1 4 4v1H6V8a4 4 0 0 1 4-4"/><path d="M8 13v2M12 13v2M10 17v2M6 17v2M14 17v2"/></svg></span>
+            <span>Modern Shower Facilities</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></span>
+            <span>Tour &amp; Travel Assistance at the Front Desk</span>
+          </div>
+          <div class="amenity-card glass-card">
+            <span class="amenity-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+            <span>All Major Debit &amp; Credit Cards Accepted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CALL TO ACTION BANNER -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-bg" style="background-image: url('assets/hotel-interior.jpg');"></div>
+          <div class="cta-overlay"></div>
+          <div class="cta-inner">
+            <img src="assets/logo-jr.png" alt="JR Residency" class="cta-logo" />
+            <h2 class="section-title">Your Luxury Stay Awaits</h2>
+            <p>Choose your room, share your dates, and confirm directly with our concierge on WhatsApp.</p>
+            <div class="hero-cta-group center">
+              <a href="rooms.html" class="btn btn-gold shimmer-btn">Explore Suites &amp; Rooms</a>
+              <button type="button" class="btn btn-outline" data-open-booking="general">Book on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-link">
+            <img src="assets/logo-jr.png" alt="JR Residency Logo" class="nav-logo" />
+            <div class="brand-text">
+              <span class="brand-name">JR RESIDENCY</span>
+              <span class="brand-sub">STAY WITH LUXURY</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A modern boutique luxury residence offering serene suites, bespoke hospitality, and effortless direct reservations.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="rooms.html">Suites &amp; Rooms</a>
+          <a href="#experience">The JR Experience</a>
+          <a href="#dining">Lounge &amp; Dining</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Reservations</h4>
+          <p id="footerPhone">+91 99902 53192</p>
+          <p id="footerEmail">reservations@jrresidency.com</p>
+          <p id="footerAddress">JR Residency, Prime Luxury District</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Instant Booking</h4>
+          <p>Tap below to reserve directly via WhatsApp with pre-filled room details.</p>
+          <button type="button" class="btn btn-whatsapp mt-2" data-open-booking="general">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <span>WhatsApp Desk</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> JR Residency. All Rights Reserved.</span>
+        <span>Crafted with Timeless Elegance</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP CONCIERGE BUTTON -->
+  <button type="button" class="fab-whatsapp" id="fabWhatsapp" aria-label="Book on WhatsApp" title="Instant WhatsApp Booking">
+    <span class="fab-ring"></span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+  </button>
+
+  <!-- ROOM DETAILS MODAL -->
+  <div class="modal-backdrop" id="roomModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal-dialog room-modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="roomModal" aria-label="Close Room Details">✕</button>
+      <div class="rm-layout">
+        <!-- Left Gallery -->
+        <div class="rm-gallery">
+          <div class="rm-main-img-wrap">
+            <img id="rmMainImg" src="" alt="Room preview" class="rm-main-img" />
+            <span id="rmBadge" class="rm-badge"></span>
+          </div>
+          <div id="rmThumbs" class="rm-thumbs"></div>
+        </div>
+
+        <!-- Right Details -->
+        <div class="rm-details">
+          <span id="rmCategory" class="eyebrow"></span>
+          <h3 id="rmTitle" class="rm-title"></h3>
+          <div class="rm-price-line">
+            <span id="rmPrice" class="rm-price"></span>
+            <span class="rm-per">/ night + taxes</span>
+          </div>
+          <div id="rmBreakfastTag" class="rm-breakfast-tag hidden">✦ Complimentary Breakfast Included</div>
+          <p id="rmDescription" class="rm-desc"></p>
+
+          <div id="rmSpecs" class="rm-specs"></div>
+
+          <h4 class="rm-subhead">Suite Amenities</h4>
+          <ul id="rmAmenities" class="rm-amenities"></ul>
+
+          <h4 class="rm-subhead">Good To Know</h4>
+          <ul class="rm-rules">
+            <li>Check-in: 2:00 PM · Check-out: 11:00 AM</li>
+            <li>Complimentary high-speed Wi-Fi &amp; valet parking</li>
+            <li>Instant confirmation directly via our WhatsApp desk</li>
+          </ul>
+
+          <div class="rm-footer">
+            <button type="button" class="btn btn-gold shimmer-btn w-full" id="rmBookBtn">
+              <span>Book This Suite via WhatsApp</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING FORM MODAL (REDIRECTS TO WHATSAPP) -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="modal-dialog booking-modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close Booking Form">✕</button>
+
+      <!-- Form View -->
+      <div id="bookingFormView">
+        <div class="bm-header">
+          <span class="eyebrow">INSTANT WHATSAPP RESERVATION</span>
+          <h3 id="bmTitle" class="bm-title">Complete Your Booking Request</h3>
+          <p class="bm-subtitle">Review your suite details below. Continuing opens WhatsApp with your automated reservation message pre-filled.</p>
+        </div>
+
+        <!-- Selected Room Summary Card -->
+        <div class="bm-room-summary" id="bmRoomSummary">
+          <img id="bmRoomImg" src="" alt="Selected Suite" class="bm-room-thumb" />
+          <div class="bm-room-info">
+            <div class="bm-room-label">SELECTED SUITE</div>
+            <div id="bmRoomName" class="bm-room-name"></div>
+            <div id="bmRoomMeta" class="bm-room-meta"></div>
+          </div>
+          <div class="bm-room-rate">
+            <div id="bmRoomPrice" class="bm-rate-val"></div>
+            <div class="bm-rate-sub">per night</div>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="bm-form" novalidate>
+          <!-- Suite selector -->
+          <div class="form-group full">
+            <label for="bfRoomSelect">Room / Suite Category</label>
+            <select id="bfRoomSelect" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bfCheckIn">Check-In Date *</label>
+              <input type="date" id="bfCheckIn" required />
+            </div>
+            <div class="form-group">
+              <label for="bfCheckOut">Check-Out Date *</label>
+              <input type="date" id="bfCheckOut" required />
+            </div>
+          </div>
+
+          <div class="form-row three">
+            <div class="form-group">
+              <label for="bfRooms">Rooms</label>
+              <select id="bfRooms">
+                <option value="1" selected>1 Room</option>
+                <option value="2">2 Rooms</option>
+                <option value="3">3 Rooms</option>
+                <option value="4">4 Rooms</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bfAdults">Adults</label>
+              <select id="bfAdults">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+                <option value="5">5 Adults</option>
+                <option value="6">6 Adults</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bfChildren">Children</label>
+              <select id="bfChildren">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Auto-calculated stay summary -->
+          <div class="bm-calc-box">
+            <div>
+              <span class="calc-label">Stay Duration</span>
+              <strong id="bmNightsText">1 Night</strong>
+            </div>
+            <div class="calc-divider"></div>
+            <div>
+              <span class="calc-label">Estimated Total</span>
+              <strong id="bmTotalText" class="gold-text">₹0</strong>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bfName">Full Name *</label>
+              <input type="text" id="bfName" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="bfPhone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="bfPhone" placeholder="e.g. +91 98765 43210" required />
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="bfEmail">Email Address (Optional)</label>
+            <input type="email" id="bfEmail" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group full">
+            <label for="bfRequests">Special Requests (Optional)</label>
+            <textarea id="bfRequests" rows="2" placeholder="Early check-in, anniversary setup, airport pickup, extra bed..."></textarea>
+          </div>
+
+          <!-- Live Automated WhatsApp Message Preview -->
+          <details class="msg-preview-details">
+            <summary>Preview automated WhatsApp message</summary>
+            <pre id="bmMessagePreview" class="msg-preview-box"></pre>
+          </details>
+
+          <p id="bfError" class="form-error" role="alert"></p>
+
+          <button type="submit" class="btn btn-whatsapp btn-lg shimmer-btn w-full">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <span>Continue to WhatsApp</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success / Redirect View -->
+      <div id="bookingSuccessView" class="bm-success hidden">
+        <div class="success-icon-wrap">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Redirecting to WhatsApp</h3>
+        <p>Your reservation details for <strong id="successRoomName"></strong> are ready to send directly to our concierge desk.</p>
+        <div class="success-actions">
+          <a id="manualWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp w-full">
+            Open WhatsApp Now
+          </a>
+          <button type="button" id="copyMsgBtn" class="btn btn-outline w-full">
+            Copy Booking Message
+          </button>
+          <button type="button" id="editBookingBtn" class="btn-link">
+            ← Edit booking details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
